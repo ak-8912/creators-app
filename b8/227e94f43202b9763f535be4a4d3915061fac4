@@ -1,0 +1,59 @@
+PROGRESS.md
+  s_f9951cfba4e2e7::t_0d956c9c6c0254 226
+  s_f9951cfba4e2e7::t_7c9af6a3b42870 228-239
+src/app/page.tsx
+  s_f9951cfba4e2e7::t_6ee4f221f79883 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.18.0",
+  "base_commit_sha": "b8227e94f43202b9763f535be4a4d3915061fac4",
+  "branch": "main",
+  "prompts": {
+    "s_f9951cfba4e2e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28ce6-f53c-7d70-81a0-57f070452e0a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ak-8912 <akhilchovatiya1118912@gmail.com>",
+      "messages_url": "cas:42acef754f2643910576eb1193d79799011a97ef896c983aaaed9dc5f1624180",
+      "total_additions": 16,
+      "total_deletions": 1,
+      "accepted_lines": 15,
+      "overriden_lines": 0
+    }
+  },
+  "sessions": {
+    "s_f9951cfba4e2e7": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28ce6-f53c-7d70-81a0-57f070452e0a",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "ak-8912 <akhilchovatiya1118912@gmail.com>",
+      "messages_url": "cas:42acef754f2643910576eb1193d79799011a97ef896c983aaaed9dc5f1624180",
+      "stats": {
+        "total_additions": 16,
+        "total_deletions": 1,
+        "accepted_lines": 15,
+        "overriden_lines": 0,
+        "files": {
+          "PROGRESS.md": {
+            "total_additions": 14,
+            "total_deletions": 1,
+            "accepted_lines": 13,
+            "overriden_lines": 0
+          },
+          "src/app/page.tsx": {
+            "total_additions": 2,
+            "total_deletions": 0,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  },
+  "integrity": {"v":1,"commit":"b8227e94f43202b9763f535be4a4d3915061fac4","tree":"08fda3ccd46a7a109f884cb83532f4150cb9ccaa","files":{"PROGRESS.md":"ce5f3d82cf368613e33bc07fe07a85574c4bd0a9","src/app/page.tsx":"fa9a306e24bcf7ebc2b1e5cc53bc3fa42267b733"},"digest":"58ea82309b9e4105115aa4d428399de83d5164626b2b2b45dc8e09c110b6b32f"}
+}
