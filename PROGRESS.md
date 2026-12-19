@@ -206,6 +206,25 @@
 
 - Bookings is the default landing route for signed-in demo creators. Signed-out visitors still see the existing public landing page.
 
+## Vercel Linux install fix (2026-12-19)
+
+### Completed
+
+- Diagnosed the deployment failure as a stale root lockfile dependency on `@next/swc-darwin-arm64`, which cannot install on Vercel's Linux x64 builder.
+- Confirmed `package.json` did not need a direct SWC platform package. Regenerated `package-lock.json` from the manifest so the platform binaries remain only as optional dependencies of Next.js.
+- `npm install --package-lock-only --ignore-scripts` completed successfully. npm still reports non-fatal ESLint peer range warnings from the current ESLint 10 and `eslint-config-next` plugin tree.
+- Verified the lock root has no Darwin SWC pin, Next's Linux SWC remains optional, and lint/TypeScript checks pass.
+
+### Files modified
+
+- `package-lock.json`
+- `PROGRESS.md`
+
+### Current status and outstanding issues
+
+- The reported `EBADPLATFORM` root-dependency failure is addressed. A fresh Vercel deployment is required to confirm the remote install/build end to end.
+- A local production build was not run because the user's Next.js dev server is active on port 3000; running a build would contend for the shared `.next` output.
+
 ### Next recommended task
 
 - Open the auth, registration, booking intro/dashboard, and availability flows in a connected browser; compare every modal, popup, toast, and error state to Figma. Replace any remaining approximated brand marks/portraits with exported Figma assets when MCP asset access is available.
