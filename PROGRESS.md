@@ -223,7 +223,20 @@
 ### Current status and outstanding issues
 
 - The reported `EBADPLATFORM` root-dependency failure is addressed. A fresh Vercel deployment is required to confirm the remote install/build end to end.
-- A local production build was not run because the user's Next.js dev server is active on port 3000; running a build would contend for the shared `.next` output.
+- A production build in the active workspace was deferred because the dev server uses the shared `.next` output; a later isolated build is documented below.
+
+## Vercel Cache Components prerender fix (2026-12-19)
+
+### Completed
+
+- Fixed the `/` prerender failure by exporting `instant = false` from `src/app/page.tsx`. This route reads the request session cookie and intentionally renders per request before redirecting signed-in creators to `/bookings`.
+- Read the installed Next.js Cache Components, runtime prerender, and `instant` route-segment guidance before applying the fix.
+- Built an isolated temporary copy with `next build --webpack`; compilation, TypeScript, static generation, and route finalization all passed. `/` is emitted as a dynamic server-rendered route.
+- `npm run lint` and `npx tsc --noEmit` pass.
+
+### Verification limit
+
+- A local default Turbopack build was attempted after granting font network access. Turbopack then failed while its CSS loader tried to spawn a process and bind to a port (`Operation not permitted` in this environment). The isolated Webpack production build passed; a fresh Vercel build remains the end-to-end verification.
 
 ### Next recommended task
 
